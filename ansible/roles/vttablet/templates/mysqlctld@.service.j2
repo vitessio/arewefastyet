@@ -6,7 +6,9 @@ After=network.service
 Environment="VTROOT={{ vitess_root }}"
 Environment="USER={{vitess_user}}"
 Environment="MYSQL_PORT={{vttablet_mysql_port}}"
+{% if vitess_major_version is defined and vitess_major_version > 1 and vitess_major_version < 25 %}
 Environment="EXTRA_MYSQLCTLD_FLAGS=--alsologtostderr"
+{% endif %}
 
 EnvironmentFile=/etc/vitess/conf/vttablet-%i.conf
 Type=simple
@@ -20,8 +22,10 @@ LimitNOFILE=infinity
 LimitMEMLOCK=infinity
 OOMScoreAdjust=-1000
 ExecStart=/bin/bash -c 'mysqlctld \
+{% if vitess_major_version is defined and vitess_major_version > 1 and vitess_major_version < 25 %}
      --alsologtostderr \
      --log_dir ${VTROOT}/tmp/vttablet-%i \
+{% endif %}
      --db_dba_user=vt_dba \
      --db_charset=utf8 \
      --tablet_uid %i \

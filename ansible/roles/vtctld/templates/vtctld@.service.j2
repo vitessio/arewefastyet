@@ -8,7 +8,9 @@ Environment="VTDATAROOT={{vitess_root}}"
 Environment="USER={{vitess_user}}"
 Environment="VTCTLD_PORT={{vtctld_port}}"
 Environment="GRPC_PORT={{vtctld_grpc_port}}"
+{% if vitess_major_version is defined and vitess_major_version > 1 and vitess_major_version < 25 %}
 Environment="EXTRA_VTCTLD_FLAGS=--alsologtostderr"
+{% endif %}
 EnvironmentFile=/etc/vitess/conf/vtctld-%i.conf
 Type=simple
 Restart=on-failure
@@ -18,7 +20,9 @@ ExecStartPre=/bin/bash -c "${TOPO_PREPARE_COMMAND}"
 ExecStart=/bin/bash -c 'vtctld \
 		--cell %i \
 		--service_map "grpc-vtctl" \
+{% if vitess_major_version is defined and vitess_major_version > 1 and vitess_major_version < 25 %}
 		--log_dir ${VTROOT}/tmp \
+{% endif %}
 		--port ${VTCTLD_PORT} \
 		--grpc_port ${GRPC_PORT} \
 		--topo_implementation ${TOPO_IMPLEMENTATION} \

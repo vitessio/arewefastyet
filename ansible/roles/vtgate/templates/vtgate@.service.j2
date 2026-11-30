@@ -24,7 +24,9 @@ LimitNOFILE=infinity
 LimitMEMLOCK=infinity
 ExecStart=/bin/bash -c 'vtgate \
 		--service_map "grpc-vtgateservice" \
+{% if vitess_major_version is defined and vitess_major_version > 1 and vitess_major_version < 25 %}
 		--alsologtostderr \
+{% endif %}
 		--enable_buffer \
 		--buffer_size=${VTGATE_BUFFER_SIZE} \
 		--buffer_max_failover_duration ${VTGATE_BUFFER_DURATION} \
@@ -38,7 +40,9 @@ ExecStart=/bin/bash -c 'vtgate \
 		--topo_global_root ${TOPO_GLOBAL_ROOT} \
 		--topo_implementation ${TOPO_IMPLEMENTATION} \
 		--topo_global_server_address ${TOPO_GLOBAL_SERVER_ADDRESS} \
+{% if vitess_major_version is defined and vitess_major_version > 1 and vitess_major_version < 25 %}
 		--log_dir ${VTROOT}/tmp/vtgate-%i \
+{% endif %}
     ${EXTRA_VTGATE_FLAGS}'
 
 [Install]
